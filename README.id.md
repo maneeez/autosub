@@ -2,6 +2,8 @@
 
 [English](README.md) | [Bahasa Indonesia](README.id.md)
 
+![Panel AutoSub mr.h di Premiere Pro](docs/screenshot.png)
+
 AutoSub mr.h adalah ekstensi Adobe Premiere Pro open source yang membuat caption native otomatis memakai Groq Whisper API.
 
 Plugin ini dibuat untuk editor video dan clipper yang bikin caption konten pendek setiap hari, hasilnya langsung jadi caption native yang bisa diedit di Premiere Pro, bukan file SRT terpisah yang ribet diurus.
