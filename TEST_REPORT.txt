@@ -1,0 +1,113 @@
+AutoSub mr.h v1.1 - TEST_REPORT
+Date: 2026-10-01 05:19 UTC
+Environment: Linux / v24.19.0
+
+STATUS DEFINITIONS
+PASS: checks actually run in this environment, with the scope stated.
+FAIL: executed checks currently failing.
+NOT TESTED: target Windows/Premiere/live provider behavior not executed here.
+User confirms uploaded v1.0 worked; this is not a runtime pass for v1.1.
+
+PASS
+PASS - 61 automated tests (mocks explicitly identified below)
+PASS - Required runtime, installer, source and documentation files present
+PASS - JSON/XML parse, IDs, version 1.1.0, panel label, and manifest resource paths
+PASS - JS/JSX Node syntax; host ExtendScript ES3 token guard (not an Adobe runtime test)
+PASS - Static require/local/HTML asset paths resolve; no absent npm/CDN dependency or hardcoded key
+PASS - Windows BAT CRLF, quoted launcher path, bundled PowerShell file references
+PASS - Uploaded v1.0 archive SHA256 unchanged; per-file change manifest generated
+
+FAIL
+None in the executed suite. Prior transient assertion issues were fixed before
+packaging. Unsupported features are disabled, not counted as implemented passes.
+
+NOT TESTED
+- Live Premiere 26.3 export/import, playback and editing of v1.1 results.
+- Live Indonesian/English/Auto Detect speech recognition with a real Groq key.
+- Native Progressive Words appearance, including frame coalescing and near Out.
+- Save/reopen of native caption tracks after automatic temporary SRT cleanup.
+- Actual Windows installer/update/uninstall execution and DPAPI roundtrip.
+- Real 5/10-minute native render/import performance and network time.
+- Chromium/CEP visual rendering: no Chromium executable available here.
+- Graphic Text, animation, word-color/scale and Progressive Color rendering:
+  explicitly disabled because no supported authoring path was verified.
+
+AUTOMATED TEST SCOPE
+Tests execute real segmentation, canonical timing, native Progressive Words SRT
+serialization, WAV PCM conversion, file creation/deletion and capability guards.
+Premiere DOM and HTTPS responses are simulated. UI controller runs against a
+minimal DOM mock, not Chromium. Current-word and progressive-color tests exercise
+the data model only; they do not enable or validate a Premiere graphic renderer.
+Windows script locations/backup rules are statically inspected, not executed.
+
+AUTOMATED OUTPUT
+✔ Indonesian words: max 4, avoid dangling ke, preserve punctuation (2.700433ms)
+✔ English word fixture, max words 2 (0.519743ms)
+✔ Max words 1–12, no drops and no overlap for 300 words (12.402644ms)
+✔ Silence and punctuation split before max words (0.261324ms)
+✔ Range clipping and nonzero sequence placement (1.283283ms)
+✔ Chunk timestamp maps to sequence once, not sourceIn twice (0.41656ms)
+✔ Overlap owner and repeated words near boundaries (1.487231ms)
+✔ Invalid settings and missing word times are rejected (0.97839ms)
+✔ Silence response is valid; high-confidence hallucination is filtered (0.595449ms)
+✔ SRT escaping, timestamp carry and hour-long sequence time (0.41122ms)
+✔ Host detects A1/A2 and rejects no active sequence/no audio (4.52848ms)
+✔ Host selected clip and In/Out return sequence time, not source time (2.249018ms)
+✔ No selection blocks before mutation (1.159036ms)
+✔ Clone isolates selected audio; original clips, mute and zeroPoint unchanged; cleanup deletes clone only (2.372798ms)
+✔ Caption creation preserves baseline import -> createCaptionTrack(pi,0,SUBTITLE) (1.521178ms)
+✔ Timeline edits and sequence switches block caption import (1.167342ms)
+✔ API not present fails visibly, never simulates captions (1.332431ms)
+✔ Native range regression: Selected Clip/In-Out/Entire Sequence across A1 and A2 (10.980199ms)
+✔ End-to-end mocked host, real WAV conversion and SRT, offset and cleanup (42.911723ms)
+✔ Pipeline api failure always cleans own temp and clone (12.879989ms)
+✔ Pipeline caption failure always cleans own temp and clone (9.758097ms)
+✔ Pipeline silence failure always cleans own temp and clone (10.009209ms)
+✔ Temp cleanup refuses paths outside owned job directories (0.357905ms)
+✔ Cancellation after host render cleans files before any upload (3.915423ms)
+✔ v1.1 Progressive Words pipeline writes two cumulative native cues and cleans up (12.652553ms)
+✔ Invalid API key: HTTP 401, no response body leaked (4.052846ms)
+✔ Groq HTTP 429 uses trusted retry-after seconds (0.809216ms)
+✔ HTTP 429 without retry-after never invents delay (0.300252ms)
+✔ HTTP date retry-after (0.167719ms)
+✔ Groq error paths: size, server error, language, malformed response (1.062048ms)
+✔ Timeout and cancel abort request (5.947938ms)
+✔ Test Connection only calls models; no media upload (0.480844ms)
+✔ Provider language and context, multipart asks for real word times (3.507811ms)
+✔ Large file guard runs before any network upload (1.866724ms)
+✔ Usage never treats chat token headers as audio quota (1.217347ms)
+✔ Unavailable providers fail explicitly (1.475606ms)
+✔ Punctuation restored only with exact lexical alignment, timestamps unchanged (0.241191ms)
+✔ Every runtime JS/JSX file parses; no source API key, logging or MOGRT call (7.497655ms)
+✔ Manifest/source resources exist; prototype bytes unchanged (1.764097ms)
+✔ UI IDs unique and controller targets exist; unimplemented outputs disabled (0.953357ms)
+✔ UI: animation/highlight stay disabled; native Progressive Words remains selectable (27.359261ms)
+✔ UI: Karaoke preset activates native words; manual max words remain editable; busy/idle restores gates (7.695688ms)
+✔ UI: programmatic unsupported output is rejected before pipeline and extra host calls (3.96903ms)
+✔ Canonical cue retains true timeline word timestamps and leaves input untouched (4.838028ms)
+✔ Range clipping changes cue envelope, not true word timestamps (0.5233ms)
+✔ Timing model: current word clears during silence and after end (0.561792ms)
+✔ Timing model: progressive color stays colored and differs from current highlight (0.34177ms)
+✔ Progressive Words creates cumulative native SRT cues from true word starts (1.183229ms)
+✔ Progressive Words coalesces same-frame starts and keeps last word near out point (0.59361ms)
+✔ Standard native output returns identical cue array; no motion transformation (0.287534ms)
+✔ Unsupported modes fail before host call, upload, or temp creation (1.76315ms)
+✔ Highlight and Karaoke preferences are mutually exclusive, including conflicting stored data (0.782433ms)
+✔ Motion duration/color/scale settings validated; actual native motion stays off (0.686599ms)
+✔ Preset defaults match requested motion preferences while keeping Natural compatibility (0.253574ms)
+✔ Short final orphan rebalanced without violating words, punctuation, or pause (0.709049ms)
+✔ Large transcript: 10-minute timeline, all words retained, stable cues, no extra word temp files (8.592405ms)
+✔ Production audio/ASR/security modules remain byte-identical to uploaded v1.0 (1.303316ms)
+✔ Install/update/uninstall use separate v1.1 directories and keep persistent extension backup (0.635285ms)
+✔ 48 kHz stereo -> 16 kHz mono; duration, signal, header and cleanup (56.118429ms)
+✔ 44.1 kHz resampling is synchronous in time, silence skip and wrong duration fails (27.703305ms)
+✔ Non-WAV media never passes audio upload preparation (1.373404ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 61
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 366.884166
+

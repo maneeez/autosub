@@ -1,0 +1,156 @@
+{
+  "baseline": "AutoSub_mr.h_v1.0.zip",
+  "version": "1.1.0",
+  "files": [
+    {
+      "path": "extension/CSXS/manifest.xml",
+      "status": "modified",
+      "sha256": "080f99f259c3fdb439f06f47cf49e36656b8e45918829b955a7dcecb93a73ac4",
+      "v1_0_sha256": "4a9d0892b06f6b682d2fa0946219452158320605cdce28f594d36ee7a16d00f0"
+    },
+    {
+      "path": "extension/core/bridge.js",
+      "status": "modified",
+      "sha256": "45895e69dcb9e8557463516a64575a58c9d6e9cbac583cb337835171cbeaf139",
+      "v1_0_sha256": "88368c058593b47c3fbdee8b417457d9b747519f6bbdf5e9cf8dd1460f4d6dc2"
+    },
+    {
+      "path": "extension/core/capabilities.js",
+      "status": "added",
+      "sha256": "abb55e7409fd7f56c7cf7a90499f771cbd2e4ac9e3204cb32bff50ff86bde90a",
+      "v1_0_sha256": null
+    },
+    {
+      "path": "extension/core/caption-presets.js",
+      "status": "added",
+      "sha256": "47061deac6453f34180131f51ec79ddc2eab3e9ad1512f11a595461b243c85b5",
+      "v1_0_sha256": null
+    },
+    {
+      "path": "extension/core/captions.js",
+      "status": "modified",
+      "sha256": "d4891b3f7ea03563e3ed5e8b532fa359c9a60bb435cab296e51d4531c0be6e0d",
+      "v1_0_sha256": "8f5ecaeaf6e5bb33f3fa12e70917de99dcf05611f3b0933950780859aed29f58"
+    },
+    {
+      "path": "extension/core/credentials.ps1",
+      "status": "unchanged",
+      "sha256": "6537e111e6d599da4446d10ef94cb0e228dfbdfc2b23e6679804b348295dac23",
+      "v1_0_sha256": "6537e111e6d599da4446d10ef94cb0e228dfbdfc2b23e6679804b348295dac23"
+    },
+    {
+      "path": "extension/core/errors.js",
+      "status": "unchanged",
+      "sha256": "3a5cfe22d4e3c66b74b2baa73583f7117fdd20cf75f32660166c0d010d00e5ee",
+      "v1_0_sha256": "3a5cfe22d4e3c66b74b2baa73583f7117fdd20cf75f32660166c0d010d00e5ee"
+    },
+    {
+      "path": "extension/core/motion-settings.js",
+      "status": "added",
+      "sha256": "206f30d6c20b3d51432656edf88ebc8ada5b4fb47e36576dd812353fa660a168",
+      "v1_0_sha256": null
+    },
+    {
+      "path": "extension/core/native-output.js",
+      "status": "added",
+      "sha256": "41b2aca1590e67858b4455534606ca63136d9e4941611cc45b249a04f30df228",
+      "v1_0_sha256": null
+    },
+    {
+      "path": "extension/core/pipeline.js",
+      "status": "modified",
+      "sha256": "ce8a22948a2c50f1279133b6ca3005c6daa3fb6275bf63bdfaca45a977d3c6b9",
+      "v1_0_sha256": "9ca5bf4eb758d636e640013709dae0a98d20086ab8ad5a26bc1b1db69f4a1779"
+    },
+    {
+      "path": "extension/core/presets.js",
+      "status": "unchanged",
+      "sha256": "fc76f8b3563a0690e3b6ce41b2c53796fdcc2e7ee8258c96c5a73b19ee1d4fb4",
+      "v1_0_sha256": "fc76f8b3563a0690e3b6ce41b2c53796fdcc2e7ee8258c96c5a73b19ee1d4fb4"
+    },
+    {
+      "path": "extension/core/settings.js",
+      "status": "modified",
+      "sha256": "9fb9e38f8c1fb157a4d03c6d82f0d00bfef2f672a4362f7633eba8f7574c187b",
+      "v1_0_sha256": "6aaa15ffb3dcb9cb85989629c4a622b1e1b1c50bdbc5ab72d8d185c6dc69b4a5"
+    },
+    {
+      "path": "extension/core/temp.js",
+      "status": "modified",
+      "sha256": "ab9626223462e5e215e0c1b22fb5c709f2b8a9d531c7e242039bceeede74469e",
+      "v1_0_sha256": "b211121b01e49c89e0571dfee44d7212e2a9da1fdb24ee954354fdd6ad36a16f"
+    },
+    {
+      "path": "extension/core/transport.js",
+      "status": "unchanged",
+      "sha256": "f150cc5ceca845a6ebf0b3a75bb6440ec2db91a975c48368afa8d92350c2b993",
+      "v1_0_sha256": "f150cc5ceca845a6ebf0b3a75bb6440ec2db91a975c48368afa8d92350c2b993"
+    },
+    {
+      "path": "extension/core/wav.js",
+      "status": "unchanged",
+      "sha256": "eda41d801a4f7a86491092f5045f221ef566e84bca507049bc4618a3acbf0dcf",
+      "v1_0_sha256": "eda41d801a4f7a86491092f5045f221ef566e84bca507049bc4618a3acbf0dcf"
+    },
+    {
+      "path": "extension/core/word-timing.js",
+      "status": "added",
+      "sha256": "f847d51edcbe9562278df030e29ee69e94a98f11f3a36e0daf64166ee4aa4b8d",
+      "v1_0_sha256": null
+    },
+    {
+      "path": "extension/css/style.css",
+      "status": "modified",
+      "sha256": "1161d29cc33cb38eb3ac5cfa3f020ebe77474bc3140826df7d0f06fd53a8f504",
+      "v1_0_sha256": "b504fa167d994a8580a3415e55ccbd4c137d86016e1d5fd3f8838280034d0beb"
+    },
+    {
+      "path": "extension/index.html",
+      "status": "modified",
+      "sha256": "1ce159a40de6ae2883555117a61b82f1d010f05aab2ae54221671152eb9238db",
+      "v1_0_sha256": "98c3a5c60ad1871aab1bfa2bdd5f5d48d6c4958a14a79f3af856f95b286c53e6"
+    },
+    {
+      "path": "extension/js/main.js",
+      "status": "modified",
+      "sha256": "f72a1c265b2a59f49e1a8d8a7a48ad227fd2261979e453ef0603c26fc17ad570",
+      "v1_0_sha256": "d5ada9acd8769ad146a258b1369196d557ce3448584c22a2b6838eb5c4cb7782"
+    },
+    {
+      "path": "extension/jsx/host.jsx",
+      "status": "modified",
+      "sha256": "edd37a93f8c1f48a9e0d862f9b7344ea39e9dfa380f7af886762ef3b7d117ef9",
+      "v1_0_sha256": "b75ba4a78f3ec3e281edbccdffa05d1a66adb0341cf0840c69355cf19eae3228"
+    },
+    {
+      "path": "extension/providers/deepgram.js",
+      "status": "unchanged",
+      "sha256": "14f98f02e1da92f539e1e3d13e4d1ad1205ad92ac9169fbcdf8e1d296701163a",
+      "v1_0_sha256": "14f98f02e1da92f539e1e3d13e4d1ad1205ad92ac9169fbcdf8e1d296701163a"
+    },
+    {
+      "path": "extension/providers/google.js",
+      "status": "unchanged",
+      "sha256": "e29c8642f8922512c952e4f4ec75e8c3ef1f3ebaf4e448cb6d1c6e88a5eef935",
+      "v1_0_sha256": "e29c8642f8922512c952e4f4ec75e8c3ef1f3ebaf4e448cb6d1c6e88a5eef935"
+    },
+    {
+      "path": "extension/providers/groq.js",
+      "status": "unchanged",
+      "sha256": "150c273d4981fee7f0d450a4a15e07dee068e454bbab022cecc92685083e287f",
+      "v1_0_sha256": "150c273d4981fee7f0d450a4a15e07dee068e454bbab022cecc92685083e287f"
+    },
+    {
+      "path": "extension/providers/index.js",
+      "status": "unchanged",
+      "sha256": "608d3f80033ecfcceeee8903d883ed927120572397dc5f20e9cac7cbb663ce31",
+      "v1_0_sha256": "608d3f80033ecfcceeee8903d883ed927120572397dc5f20e9cac7cbb663ce31"
+    },
+    {
+      "path": "extension/providers/openai.js",
+      "status": "unchanged",
+      "sha256": "c6ab7192c0534584a1fab1fba9c212e17c178c7e1729a3e24f5050c1351745c4",
+      "v1_0_sha256": "c6ab7192c0534584a1fab1fba9c212e17c178c7e1729a3e24f5050c1351745c4"
+    }
+  ]
+}

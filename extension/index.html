@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>AutoSub mr.h</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header><div class="brand-icon" aria-hidden="true">h.</div><div><h1>AutoSub <span>mr.h</span></h1><p>AI Caption for Premiere</p></div><span class="version">1.1</span></header>
+<form id="form">
+<section>
+<div class="two-col"><div><label for="provider">Provider</label><select id="provider"><option value="groq">Groq</option></select></div><div><label for="model">Model</label><select id="model"><option value="whisper-large-v3-turbo">Whisper V3 Turbo</option><option value="whisper-large-v3">Whisper Large V3</option></select></div></div>
+<label for="apiKey">API key <button id="getKey" class="text-button" type="button">Buat key ↗</button></label>
+<div class="key-row"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Masukkan Groq API key" aria-describedby="keyPrivacy"><button id="toggleKey" type="button" aria-label="Tampilkan API key">Show</button></div>
+<div class="between"><label class="check" for="rememberKey"><input id="rememberKey" type="checkbox"> Remember API key</label><button id="test" type="button" class="quiet">Test Connection</button></div>
+<p class="hint" id="keyPrivacy">Jika diingat, key dienkripsi untuk akun Windows ini.</p>
+</section>
+<section>
+<div class="section-head"><h2>TIMELINE</h2><button id="refresh" type="button" class="text-button">Refresh ↻</button></div>
+<p id="sequenceInfo" class="sequence-info">Buka sequence untuk memulai.</p>
+<div class="two-col"><div><label for="source">Audio Source</label><select id="source"><option value="selected">Selected Clip</option></select></div><div><label for="range">Range</label><select id="range"><option value="selected">Selected Clip</option><option value="inout">In to Out</option><option value="entire">Entire Sequence</option></select></div></div>
+<div class="two-col"><div><label for="language">Language</label><select id="language"><option value="id">Indonesian</option><option value="en">English</option><option value="auto">Auto Detect</option></select></div><div><label for="output">Output</label><select id="output"><option value="native">Native Captions ✓</option><option value="graphic" disabled>Graphic Text · not supported</option></select></div></div>
+<p class="hint">Caption native, editable di Text / Properties.</p>
+</section>
+<section>
+<div class="section-head"><h2>CAPTION STYLE</h2><span class="badge">WORD TIMESTAMPS</span></div>
+<div class="preset-grid"><div><label for="preset">Preset</label><select id="preset"><option>Clean</option><option selected>TikTok</option><option>Reels</option><option>YouTube</option><option value="Karaoke">Karaoke · native words</option><option>Natural</option></select></div><div><label for="maxWords">Max Words</label><input id="maxWords" type="number" value="3" min="1" max="12" step="1"></div></div>
+<div class="three-col"><div><label for="minDuration">Min duration</label><div class="unit"><input id="minDuration" type="number" min="0.1" max="10" step="0.05" value="0.55"><span>s</span></div></div><div><label for="maxDuration">Max duration</label><div class="unit"><input id="maxDuration" type="number" min="0.1" max="15" step="0.1" value="2.4"><span>s</span></div></div><div><label for="gapTolerance">Gap tolerance</label><div class="unit"><input id="gapTolerance" type="number" min="0" max="3" step="0.05" value="0.35"><span>s</span></div></div></div>
+<p class="hint preset-note">Preset mengisi nilai awal; semua pengaturan pembagian kata tetap bisa diubah. Native Captions hanya memakai pengelompokan preset.</p>
+<label for="context">Context / Custom Words</label><textarea id="context" rows="2" maxlength="600" spellcheck="false" placeholder="Dorohedoro, Caiman, Premiere Pro, KKN..."></textarea>
+<p class="hint">Nama dan istilah untuk membantu transkripsi. Tidak menjamin ejaan.</p>
+</section>
+<details class="motion-section" id="motionSection">
+<summary><span>CAPTION MOTION</span><span class="unsupported-badge">GRAPHIC API LIMITED</span></summary>
+<p class="hint motion-reason" id="motionReason">Motion effects require Graphic Text output.<br>Not supported by current Premiere API — pembuatan Graphic Text tanpa MOGRT belum memiliki jalur API 26.3 yang terverifikasi.</p>
+<p class="hint">Animasi dan styling di bawah nonaktif. Karaoke Progressive Words tersedia sebagai cue Native Captions bertahap.</p>
+<fieldset id="motionFields" disabled aria-describedby="motionReason">
+<legend class="visually-hidden">Motion preferences — not supported by current Premiere API</legend>
+<div class="two-col"><div><label for="animation">Animation</label><select id="animation"><option value="none">None</option><option value="fade">Fade</option><option value="pop" selected>Pop</option><option value="punch">Punch</option><option value="slide-up">Slide Up</option><option value="slide-down">Slide Down</option></select></div><div><label for="animationFrames">Animation duration</label><div class="unit frames"><input id="animationFrames" type="number" value="4" min="2" max="20" step="1"><span>frames</span></div></div></div>
+<div class="two-col"><div><label for="wordHighlight">Word Highlight</label><select id="wordHighlight"><option value="off">Off</option><option value="color" selected>Color</option><option value="scale">Scale</option><option value="color-scale">Color + Scale</option></select></div><div><label for="highlightScale">Highlight Scale</label><div class="unit"><input id="highlightScale" type="number" min="100" max="200" value="115"><span>%</span></div></div></div>
+<div class="two-col"><div><label for="normalColor">Normal Color</label><input id="normalColor" type="color" value="#ffffff" aria-label="Normal Color white, not supported"></div><div><label for="highlightColor">Highlight Color</label><input id="highlightColor" type="color" value="#ffff00" aria-label="Highlight Color yellow, not supported"></div></div>
+</fieldset>
+<label for="karaoke">Karaoke</label><select id="karaoke"><option value="off">Off</option><option value="progressive-words">Progressive Words · native</option><option value="progressive-color" disabled>Progressive Color · not supported</option></select>
+<p class="hint">Highlight: hanya kata aktif. Karaoke: kata yang sudah diucapkan tetap terlihat/berwarna. Keduanya saling eksklusif. Progressive Words membuat beberapa cue native per kalimat; pergantian mengikuti timestamp kata sesuai frame Premiere.</p>
+</details>
+<p class="hint output-note" id="outputNote">Output aktif: Native Captions. Karaoke Off; animasi dan highlight tidak diterapkan.</p>
+<div class="action-row"><button id="generate" type="submit" class="primary">GENERATE CAPTIONS</button><button id="cancel" type="button" hidden>Cancel</button></div>
+<div class="status-box" role="status" aria-live="polite"><div class="status-label"><span id="stateDot" class="dot"></span><span id="status">Ready</span></div><progress id="progress" max="100" value="0" hidden></progress></div>
+<p class="hint important">Saat render audio, Premiere dapat menampilkan progress dan menahan interaksi. Tunggu hingga selesai; jangan edit timeline selama proses.</p>
+</form>
+<details class="utility"><summary>Groq Usage / Limits</summary><p id="usage" class="hint">Sisa kuota audio tidak tersedia. Tidak ada angka estimasi.</p><button id="dashboard" class="secondary" type="button">Open Groq Usage Dashboard ↗</button></details>
+<details class="utility"><summary>Audio Setup &amp; Bantuan</summary><p class="hint">Preset WAV dicari otomatis dari instalasi Premiere. Jika tidak ditemukan, pilih preset Waveform Audio (.epr).</p><div class="between"><button id="choosePreset" class="secondary" type="button">Pilih preset WAV</button><button id="autoPreset" class="quiet" type="button">Auto</button></div><p id="presetPath" class="hint path">Otomatis</p><button id="cleanup" class="secondary" type="button">Bersihkan sesi sementara</button><p class="hint">Native Captions aktif. Graphic Text, animasi, highlight, dan Progressive Color nonaktif. Progressive Words tersedia melalui cue native. Detail: docs/API_CAPABILITIES.md. Bantuan: README_INSTALL.txt.</p></details>
+<footer>Audio langsung ke provider pilihan · Tanpa tracking</footer>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>

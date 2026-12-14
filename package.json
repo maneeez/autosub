@@ -1,0 +1,13 @@
+{
+  "name": "autosub-mrh",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Open-source Premiere Pro extension for automatic native captions using the Groq Whisper API",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

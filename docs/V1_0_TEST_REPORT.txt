@@ -1,0 +1,66 @@
+AutoSub mr.h v1.0 — Validation report
+Date: 2026-09-29
+Runtime: Linux, Node.js v24.19.0
+
+SCOPE
+Automated tests below use transcript fixtures, synthetic WAVs, mocked HTTPS and
+a mocked Premiere DOM. There was no live Groq request, no real Indonesian/English
+voice transcription and no Adobe Premiere installation available.
+Windows installer and DPAPI were inspected but not executed.
+UI IDs/resource references were checked. Visual browser QA could not run:
+Playwright was present but its Chromium executable was unavailable.
+Native caption save/reopen after SRT deletion remains a required host gate.
+
+XML manifest: parsed successfully.
+Baseline ZIP: byte-for-byte match checked by regression test.
+
+AUTOMATED TEST OUTPUT
+✔ Indonesian words: max 4, avoid dangling ke, preserve punctuation (2.639849ms)
+✔ English word fixture, max words 2 (0.536068ms)
+✔ Max words 1–12, no drops and no overlap for 300 words (18.742193ms)
+✔ Silence and punctuation split before max words (0.358721ms)
+✔ Range clipping and nonzero sequence placement (0.426953ms)
+✔ Chunk timestamp maps to sequence once, not sourceIn twice (0.326132ms)
+✔ Overlap owner and repeated words near boundaries (1.639375ms)
+✔ Invalid settings and missing word times are rejected (1.060298ms)
+✔ Silence response is valid; high-confidence hallucination is filtered (0.497099ms)
+✔ SRT escaping, timestamp carry and hour-long sequence time (0.392472ms)
+✔ Host detects A1/A2 and rejects no active sequence/no audio (4.481826ms)
+✔ Host selected clip and In/Out return sequence time, not source time (2.289181ms)
+✔ No selection blocks before mutation (1.721015ms)
+✔ Clone isolates selected audio; original clips, mute and zeroPoint unchanged; cleanup deletes clone only (3.330941ms)
+✔ Caption creation preserves baseline import -> createCaptionTrack(pi,0,SUBTITLE) (2.584146ms)
+✔ Timeline edits and sequence switches block caption import (2.263562ms)
+✔ API not present fails visibly, never simulates captions (2.01675ms)
+✔ End-to-end mocked host, real WAV conversion and SRT, offset and cleanup (62.682952ms)
+✔ Pipeline api failure always cleans own temp and clone (13.41665ms)
+✔ Pipeline caption failure always cleans own temp and clone (30.868874ms)
+✔ Pipeline silence failure always cleans own temp and clone (13.634233ms)
+✔ Temp cleanup refuses paths outside owned job directories (0.479102ms)
+✔ Cancellation after host render cleans files before any upload (2.54717ms)
+✔ Invalid API key: HTTP 401, no response body leaked (5.289134ms)
+✔ Groq HTTP 429 uses trusted retry-after seconds (1.149523ms)
+✔ HTTP 429 without retry-after never invents delay (0.38469ms)
+✔ HTTP date retry-after (0.324349ms)
+✔ Groq error paths: size, server error, language, malformed response (0.976692ms)
+✔ Timeout and cancel abort request (6.297764ms)
+✔ Test Connection only calls models; no media upload (0.82889ms)
+✔ Provider language and context, multipart asks for real word times (3.473426ms)
+✔ Large file guard runs before any network upload (3.872909ms)
+✔ Usage never treats chat token headers as audio quota (2.336742ms)
+✔ Unavailable providers fail explicitly (2.688082ms)
+✔ Punctuation restored only with exact lexical alignment, timestamps unchanged (0.389767ms)
+✔ Every runtime JS/JSX file parses; no source API key, logging or MOGRT call (6.2692ms)
+✔ Manifest/source resources exist; prototype bytes unchanged (1.566432ms)
+✔ UI IDs unique and controller targets exist; unimplemented outputs disabled (0.942931ms)
+✔ 48 kHz stereo -> 16 kHz mono; duration, signal, header and cleanup (90.908466ms)
+✔ 44.1 kHz resampling is synchronous in time, silence skip and wrong duration fails (28.36216ms)
+✔ Non-WAV media never passes audio upload preparation (1.635816ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 318.973831

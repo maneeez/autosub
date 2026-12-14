@@ -1,0 +1,29 @@
+# Secrets, never commit these
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+config.local.json
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+out/
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Premiere Pro and media working files
+*.prproj
+*.aep
+*.mp4
+*.mov
+*.wav
+*.mp3
